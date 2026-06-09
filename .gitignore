@@ -2,3 +2,4 @@
 .env
 *.mp4
 __pycache__/
+breakdown.md
