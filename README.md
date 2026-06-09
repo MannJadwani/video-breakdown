@@ -22,11 +22,13 @@ streams the breakdown to your console.
 Copy the skill folder into your Claude skills directory:
 
 ```bash
-git clone https://github.com/<your-username>/<this-repo>.git
+git clone https://github.com/MannJadwani/video-breakdown.git
 # Global (available in every project):
-cp -r <this-repo>/.claude/skills/video-breakdown ~/.claude/skills/
+cp -r video-breakdown/.claude/skills/video-breakdown ~/.claude/skills/
 # — or — project-local (committed with one project):
-cp -r <this-repo>/.claude/skills/video-breakdown your-project/.claude/skills/
+cp -r video-breakdown/.claude/skills/video-breakdown your-project/.claude/skills/
+# Optional: also grab the /analyze-video slash command:
+cp video-breakdown/.claude/commands/analyze-video.md ~/.claude/commands/
 ```
 
 Then in Claude Code, just ask:
