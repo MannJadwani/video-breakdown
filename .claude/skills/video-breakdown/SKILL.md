@@ -17,33 +17,28 @@ Turns any video URL into a frame-by-frame breakdown. For each interval it emits:
 The bundled script (`scripts/analyze.py`) handles: download via yt-dlp → upload
 to the Gemini API → poll until processing completes → stream the breakdown.
 
-## Prerequisites (set up once)
+## Setup (automatic, run once)
 
-Before the first run, make sure the environment is ready. Check each item and
-only fix what's missing — don't redo steps that already pass.
+On the first run, bootstrap the environment with the bundled setup script. It is
+idempotent — safe to run every time; it only fixes what's missing:
 
-1. **ffmpeg** (system package, needed by yt-dlp to merge video+audio):
-   ```bash
-   command -v ffmpeg || echo "MISSING — install with: sudo apt install -y ffmpeg  (Debian/Ubuntu) | brew install ffmpeg (macOS)"
-   ```
-   ffmpeg requires sudo to install — ask the user to run the install command themselves.
+```bash
+bash .claude/skills/video-breakdown/scripts/setup.sh
+```
 
-2. **Python virtual environment + dependencies.** Create a `.venv` in the working
-   directory if one doesn't exist, then install from this skill's requirements:
-   ```bash
-   [ -d .venv ] || python3 -m venv .venv
-   .venv/bin/pip install -q -r .claude/skills/video-breakdown/requirements.txt
-   ```
-   (On Debian/Ubuntu, `python3 -m venv` needs the `python3-venv` system package;
-   if it fails, ask the user to `sudo apt install -y python3-venv`.)
+This creates the `.venv`, installs dependencies, scaffolds `.env`, and updates
+`.gitignore`. It prints `READY` when done. If it exits with `ACTION NEEDED`,
+two things can't be automated and the script will tell you which apply:
 
-3. **GEMINI_API_KEY.** The script reads it from a `.env` file in the working
-   directory (or the environment). Check it exists:
-   ```bash
-   grep -q GEMINI_API_KEY .env 2>/dev/null && echo "key present" || echo "MISSING — create .env with: GEMINI_API_KEY=your_key"
-   ```
-   Get a key from https://aistudio.google.com/apikey. Never paste the key into
-   chat — write it directly into `.env`. Ensure `.env` is gitignored.
+- **ffmpeg** — needs `sudo` to install. Ask the user to run
+  `sudo apt install -y ffmpeg` (Debian/Ubuntu) or `brew install ffmpeg` (macOS).
+  (If `python3 -m venv` failed, also `sudo apt install -y python3-venv`.)
+- **GEMINI_API_KEY** — the script scaffolds an empty `.env`; the user must paste
+  their key from https://aistudio.google.com/apikey into it. Never ask the user
+  to paste the key into chat — they edit `.env` directly.
+
+After resolving any `[NEED]` items, re-run the script. Once it prints `READY`,
+proceed to **Running**.
 
 ## Running
 

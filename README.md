@@ -36,21 +36,25 @@ Then in Claude Code, just ask:
 Claude loads the `video-breakdown` skill, sets up the environment (venv +
 dependencies), checks your API key, and runs the analysis.
 
-## Prerequisites
+## Setup (one command)
 
-The skill checks and sets these up on first run, but you'll need:
+The skill self-bootstraps on first run via an idempotent setup script:
 
-1. **ffmpeg** (system package — lets yt-dlp merge video + audio):
-   - Debian/Ubuntu: `sudo apt install -y ffmpeg`
-   - macOS: `brew install ffmpeg`
-2. **Python 3.10+** with `venv` support
-   (Debian/Ubuntu may need `sudo apt install -y python3-venv`).
-3. **A Gemini API key.** Get one at https://aistudio.google.com/apikey and put
-   it in a `.env` file in your working directory:
+```bash
+bash .claude/skills/video-breakdown/scripts/setup.sh
+```
+
+It creates the venv, installs dependencies, scaffolds `.env`, and updates
+`.gitignore`. Two things it can't do for you (it'll tell you if needed):
+
+1. **ffmpeg** (needs sudo): `sudo apt install -y ffmpeg` (Debian/Ubuntu) or
+   `brew install ffmpeg` (macOS). If `python3 -m venv` fails, also
+   `sudo apt install -y python3-venv`.
+2. **Your Gemini API key** — paste it into the scaffolded `.env`:
    ```
    GEMINI_API_KEY=your_key_here
    ```
-   Never commit `.env` — it's gitignored here.
+   Get one at https://aistudio.google.com/apikey. `.env` is gitignored.
 
 ## Manual usage (without Claude)
 
