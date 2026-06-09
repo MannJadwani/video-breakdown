@@ -39,8 +39,9 @@ For EACH interval, output a block in EXACTLY this format:
 [Image Generation Prompt] A detailed, self-contained prompt that could be
 fed to an image model to recreate this exact frame.
 
-Separate each block with a blank line. Do not add any commentary before
-or after the blocks.
+Separate each block with a blank line. Cover the video all the way through the
+final frame — do not stop early. Do not add any commentary before or after the
+blocks; output only the breakdown blocks.
 """
 
 

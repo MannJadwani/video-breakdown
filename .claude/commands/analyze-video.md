@@ -1,5 +1,5 @@
 ---
-description: Download a video URL and generate a frame-by-frame breakdown (timestamp, action, scene, image-generation prompt) via Gemini.
+description: Download a video URL, extract a frame-by-frame transcript via Gemini, then analyze it like a content strategist.
 argument-hint: <video-url> [--cookies-from-browser firefox]
 allowed-tools: Bash(bash .claude/skills/video-breakdown/scripts/setup.sh), Bash(.venv/bin/python:*)
 ---
@@ -16,13 +16,19 @@ Steps:
    relay the `[NEED]` items to the user and stop — those require sudo or their
    API key. Never ask the user to paste the key into chat; they edit `.env`.
 
-2. **Run the analysis**, passing the URL (and any flags) straight through:
+2. **Extract the transcript**, passing the URL (and any flags) straight through.
+   This produces the frame-by-frame breakdown:
    ```
    .venv/bin/python .claude/skills/video-breakdown/scripts/analyze.py $ARGUMENTS
    ```
 
-3. **Show the breakdown** to the user. If they want it saved, write it to
-   `breakdown.md` in the working directory.
+3. **Analyze the transcript like a content strategist.** This is the main
+   deliverable — do NOT just echo the raw transcript back. Read the
+   frame-by-frame output and write a thorough expert analysis: Summary,
+   Structure & Pacing (with timestamps), Hook Analysis, Content & Messaging,
+   Audience & Intent, Strengths, Weaknesses & Opportunities, and a prioritized
+   list of Suggested Improvements. Be specific and opinionated, referencing
+   timestamps. Offer to save it to `breakdown.md`.
 
 Notes:
 - If yt-dlp fails with a login/private error, suggest re-running with

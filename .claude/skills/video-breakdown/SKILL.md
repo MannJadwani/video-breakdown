@@ -55,6 +55,29 @@ Options:
   posts or age-gated content. Reads cookies from the named browser
   (`firefox`, `chrome`, etc.). Only add this if a plain run fails with a login error.
 
+## Analyze the breakdown (this is the main deliverable)
+
+The script's job is **extraction**: it produces a frame-by-frame transcript.
+After it finishes, YOU (Claude) must read that transcript and analyze it **like
+a content strategist / short-form video expert**. This second step is the point
+of the skill — do not just hand the raw transcript back to the user.
+
+Write a thorough analysis covering:
+- **Summary** — what the video is, format, language, core message.
+- **Structure & Pacing** — the major beats with timestamps and their purpose
+  (hook, brand stamp, demo, CTA…), and a judgment on pacing.
+- **Hook Analysis** — how the first few seconds grab attention and how well.
+- **Content & Messaging** — the substance: key points, products/tools shown,
+  claims, the takeaway.
+- **Audience & Intent** — who it's for and what action it drives.
+- **Strengths** — what works.
+- **Weaknesses & Opportunities** — specific, actionable gaps (retention,
+  clarity, CTA, pacing).
+- **Suggested Improvements** — a short prioritized list of concrete changes.
+
+Reference timestamps from the transcript throughout. Be specific and opinionated,
+like an expert reviewing a creator's work — not a neutral summary.
+
 ## Guidance
 
 - **Start short.** A frame-by-frame breakdown of a long video is slow and
